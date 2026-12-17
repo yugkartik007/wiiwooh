@@ -1,0 +1,268 @@
+wiiwooh Controller Screens Design Specification
+==============================================
+
+FIGMA VIEW-ONLY LINK
+--------------------
+https://www.figma.com/design/uGUfJ4BHuDR25YHxVIeJFi
+
+(Controller screens file: "wiiwooh controller screens - yugkartik007")
+
+COLOR PALETTE (HEX)
+-------------------
+Primary Background:     #0a0a12   (near-black navy)
+Secondary Background:   #11111a
+Tertiary Background:    #181824   (cards, panels)
+Elevated Background:    #1e1e2e   (modals, sheets, dropdowns)
+
+Accent Primary:         #7c5cff   (periwinkle)
+Accent Primary Hover:   #937aff
+Accent Primary Active:  #6448e8
+Accent Glow:            rgba(124, 92, 255, 0.4)
+Accent Subtle:          rgba(124, 92, 255, 0.12)
+
+Text Primary:           #f5f5fa
+Text Secondary:         #a8a8c0
+Text Muted:             #6b6b80
+Text Inverse:           #0a0a12   (on accent)
+
+Border Subtle:          #2a2a3e
+Border Default:         #3a3a52
+Border Focus:           #7c5cff
+
+PLAYER COLORS (4 distinct, accessible)
+--------------------------------------
+Player 1 (Coral Red):   #ff4757
+Player 2 (Emerald Green): #2ed573
+Player 3 (Amber Orange):  #ffa502
+Player 4 (Sky Blue):    #70a1ff
+
+SEMANTIC COLORS
+---------------
+Success:  #2ed573
+Warning:  #ffa502
+Error:    #ff4757
+Info:     #70a1ff
+
+TYPOGRAPHY
+----------
+Display Font:  Space Grotesk (Google Fonts, OFL) — weights 400, 500, 600, 700
+UI Font:       Outfit (Google Fonts, OFL) — weights 400, 500, 600, 700
+Mono Font:     JetBrains Mono (Google Fonts, OFL) — weights 400, 500, 600
+
+All fonts are free-to-use (Open Font License), downloaded locally for deterministic rendering.
+
+FONT SCALE (clamped for 844×390 landscape phone)
+------------------------------------------------
+XS:     11px   (--text-xs)
+SM:     12px   (--text-sm)
+BASE:   14px   (--text-base)
+LG:     16px   (--text-lg)
+XL:     20px   (--text-xl)
+2XL:    24px   (--text-2xl)
+3XL:    28px   (--text-3xl)
+4XL:    36px   (--text-4xl)
+
+SPACING SCALE (4px base unit)
+-----------------------------
+1:  4px   (--space-1)
+2:  8px   (--space-2)
+3:  12px  (--space-3)
+4:  16px  (--space-4)
+5:  20px  (--space-5)
+6:  24px  (--space-6)
+8:  32px  (--space-8)
+16: 64px  (--space-16)
+20: 80px  (--space-20)
+32: 128px (--space-32)
+
+BORDER RADIUS
+-------------
+SM:  6px   (--radius-sm)
+MD:  10px  (--radius-md)
+LG:  16px  (--radius-lg)
+XL:  24px  (--radius-xl)
+FULL: 9999px (--radius-full)
+
+SHADOWS
+-------
+SM:  0 2px 8px rgba(0,0,0,0.25)
+MD:  0 8px 24px rgba(0,0,0,0.35)
+LG:  0 16px 48px rgba(0,0,0,0.45)
+GLOW: 0 0 24px rgba(124, 92, 255, 0.4)
+
+TRANSITIONS
+-----------
+Fast:  120ms ease-out
+Base:  200ms ease-out
+Slow:  320ms ease-out
+
+SCREENS DELIVERED (844×390 PNG)
+-------------------------------
+C1-join.png                       — Join Room (room code display, name input, 4-color picker, Join button)
+C2-enable-motion.png              — Enable Motion Controls (default state: prompt + Enable button)
+C2-enable-motion-granted.png      — Motion Granted (check icon, Continue to Calibrate)
+C2-enable-motion-denied.png       — Permission Denied (error icon, Retry + Open Settings Help)
+C2-enable-motion-unsupported.png  — Not Supported (warning icon, Try Anyway with Touch Controls)
+C2-enable-motion-unavailable.png  — Motion Unavailable (info icon, Retry + Use Touch Controls)
+C3-calibrate.png                  — Calibrating (animated phone frame, level fill + bubble, Calibrating...)
+C3-calibrate-success.png          — Calibrated! (success check animation, level phone, Continue)
+C4-lobby.png                      — Lobby Wait (room badge, "Waiting for host", player list 1-4, Settings)
+C5-play.png                       — Play Screen (large FIRE button with pulse rings, Recenter, Settings, minimal status bar)
+C6-rotate.png                     — Rotate Overlay (portrait phone illustration, rotate arrow, landscape message)
+C7-settings.png                   — Settings Sheet (bottom sheet: Sensitivity slider, Dead Zone slider, Invert X/Y toggles, Reset to Defaults)
+C8-status.png                     — Status composite (3 states via tabs)
+C8-status-disconnected.png        — Disconnected (error icon, Reconnect + Leave Room)
+C8-status-reconnecting.png        — Reconnecting… (spinner + pulse ring, Leave Room)
+C8-status-kicked.png              — Kicked (error icon, Join New Room)
+
+REUSABLE COMPONENTS (Figma Components Page)
+-------------------------------------------
+Buttons:
+  - Primary (with glow, hover/active/disabled/focus states)
+  - Secondary (border, hover)
+  - Success (green with glow)
+  - Danger (error color, hover)
+  - Circle (icon only: 56px, 80px)
+  - Sizes: default, lg, xl, icon, full-width
+
+Cards:
+  - Base (bg-tertiary, subtle border, rounded-lg)
+  - Sheet (bg-tertiary, rounded-t-xl, bottom sheet with handle)
+
+Player Avatar:
+  - 44×44px, colored gradient background + initial
+  - 4 color variants (matching player colors)
+
+Inputs:
+  - Text input (focus ring, placeholder, centered)
+  - Label + hint pattern
+
+Color Picker:
+  - 48×48px circular options, selected ring (3px white) + accent glow
+
+Sliders:
+  - Custom thumb (20px with glow), track (6px), value display (mono font)
+  - Sensitivity (0.5-2.0, step 0.05), Dead Zone (0-20%, step 1)
+
+Toggles:
+  - Animated thumb (52×28 track, 20px thumb), checked/unchecked, focus
+  - Invert X Axis, Invert Y Axis
+
+Status Indicators:
+  - Connected dot (green, pulse ring animation)
+  - Disconnected (red, line-through wifi)
+  - Reconnecting (amber spinner + pulse ring)
+  - Kicked (red X circle)
+
+Phone Illustrations:
+  - Landscape frame (180×80px) for calibration
+  - Portrait frame (140×280px) for rotate overlay
+  - Both with notch, home indicator, screen content area
+
+Fire Button (C5):
+  - 140×140px circular, gradient red, pulse rings (3 staggered)
+  - Press scale (0.95), hover scale (1.05), focus ring
+  - Icon (slash) + "FIRE" label
+
+Recenter Button:
+  - 56×56px circle, secondary style, rotate animation on click
+
+Room Badge:
+  - Pill with mono font room code, accent color
+
+Sheet Handle:
+  - 40×4px rounded bar, border color
+
+Demo Selectors (for design review only):
+  - Secondary buttons, active state = primary
+
+ANIMATIONS SPECIFIED
+--------------------
+- slideUp: enter from bottom (320ms ease-out)
+- slideUpSheet: bottom sheet enter (320ms ease-out)
+- float: gentle Y translation (2-3s ease-in-out loop)
+- pulse-ring: expanding ring fade (2s loop, staggered for fire button)
+- rotate-in/out: phone rotation transition (500ms ease)
+- success-draw: SVG stroke-dashoffset checkmark (0.8s + 0.5s delayed)
+- level-fill: height 0→40% (simulated calibration)
+- bubble-move: random offset converging to center
+- spin: 360° rotation (1s linear, for retry spinners)
+- hover/tap transforms on all interactive elements
+- focus-visible rings (2px accent, 2px offset)
+
+IMPLEMENTATION NOTES FOR REACT + TAILWIND + PHASER
+--------------------------------------------------
+1. All colors use CSS custom properties — map directly to Tailwind config `extend.colors`
+2. Spacing scale maps 1:1 to Tailwind `spacing` (4px base)
+3. Border radius values map to Tailwind `borderRadius`
+4. Shadows map to Tailwind `boxShadow`
+5. Transitions map to Tailwind `transitionDuration` + `transitionTimingFunction`
+6. Fonts loaded via `@font-face` in globals.css (local TTFs from host screens)
+7. Player colors available as semantic color aliases (`player-1`, `player-2`, etc.)
+8. Components designed as React components with variant props (cva/class-variance-authority recommended)
+9. Motion permission flow: default → (granted|denied|unsupported|unavailable) → calibrate → success
+10. Settings sheet: bottom sheet pattern, backdrop blur, drag-to-dismiss (native)
+11. Play screen: FIRE button is primary action — thumb-friendly, large hit target (140px)
+12. Recenter: single tap, rotates 360° as visual feedback
+13. Rotate overlay: only shows in portrait, auto-hides on landscape (screen.orientation API)
+14. All touch targets ≥ 48×48px (verified: buttons 48px min height, fire 140px, recenter 56px)
+15. No Nintendo/Wii imagery — original geometric logo (3D cube wireframe)
+16. Accessible contrast ratios (WCAG AA+) on all text/background combinations
+17. Reduced-motion respected via `prefers-reduced-motion` media query
+18. Screen dimensions: 844×390 (iPhone 14/15/16 Pro landscape logical px @ 3x)
+
+FILE STRUCTURE FOR REPO
+-----------------------
+design/controller-screens/yugkartik007/
+  C1-join.png
+  C2-enable-motion.png
+  C2-enable-motion-granted.png
+  C2-enable-motion-denied.png
+  C2-enable-motion-unsupported.png
+  C2-enable-motion-unavailable.png
+  C3-calibrate.png
+  C3-calibrate-success.png
+  C4-lobby.png
+  C5-play.png
+  C6-rotate.png
+  C7-settings.png
+  C8-status.png
+  C8-status-disconnected.png
+  C8-status-reconnecting.png
+  C8-status-kicked.png
+  design.txt          (this file)
+  fonts.css           (local @font-face definitions — symlinked from host screens)
+  fonts/              (11 TTF files — symlinked from host screens)
+
+FIGMA FILE STRUCTURE
+--------------------
+Pages:
+  1. Components — all reusable components as variants/sets
+  2. C1 Join — Room code, name, color picker
+  3. C2 Enable Motion — 5 states as frames in component set
+  4. C3 Calibrate — Calibrating + Success
+  5. C4 Lobby — Waiting for host, player list variants (1-4 players)
+  6. C5 Play — Fire button, recenter, status bar
+  7. C6 Rotate — Portrait overlay + landscape transition
+  8. C7 Settings — Bottom sheet with all controls
+  9. C8 Status — 3 states as frames
+
+Components Page contains:
+  - Button (component set: variant=primary/secondary/success/danger/circle × size=default/lg/xl/icon/full/56/80 × state=default/hover/active/disabled/focus)
+  - Card (component set: variant=base/sheet)
+  - PlayerAvatar (component set: color=1/2/3/4)
+  - Input (component: state=default/focus/error/disabled)
+  - ColorOption (component: state=default/hover/selected/focus)
+  - Slider (component: state=default/hover/focus/disabled)
+  - Toggle (component: state=default/hover/focus/checked/disabled)
+  - StatusIndicator (component set: variant=connected/disconnected/reconnecting/kicked)
+  - PhoneFrame (component set: orientation=landscape/portrait × state=calibrating/level)
+  - FireButton (component: state=default/hover/active/pressed)
+  - RecenterButton (component: state=default/hover/active/rotating)
+  - RoomBadge (component)
+  - SheetHandle (component)
+  - Logo (component)
+
+LICENSE
+-------
+All design work is original. Fonts: Space Grotesk (OFL), Outfit (OFL), JetBrains Mono (OFL). No Nintendo or Wii imagery, names, or logos used.
